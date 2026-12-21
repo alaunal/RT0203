@@ -3,16 +3,17 @@
 import { motion } from "motion/react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import type { Aktivitas } from "@/data/aktivitas";
 import { useState } from "react";
 
 const PhotoLightbox = dynamic(() => import("./PhotoLightbox"), { ssr: false });
 
-export function Gallery({ images, alt }: { images: string[]; alt: string }) {
+export function Gallery({ images }: { images: Aktivitas["foto"] }) {
   const [index, setIndex] = useState(-1);
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-        {images.map((src, i) => (
+      <div className="flex flex-wrap gap-3">
+        {images.map(({ src, width, height, alt }, i) => (
           <motion.button
             key={src}
             type="button"
@@ -22,14 +23,15 @@ export function Gallery({ images, alt }: { images: string[]; alt: string }) {
             viewport={{ once: true }}
             transition={{ delay: i * 0.08 }}
             whileHover={{ y: -4 }}
-            className="group relative aspect-[4/3] overflow-hidden rounded-lg shadow-soft"
-            aria-label={`Perbesar foto ${i + 1}`}
+            style={{ aspectRatio: width / height, flex: `1 1 ${(width / height) * 170}px` }}
+            className="group relative max-h-80 cursor-zoom-in overflow-hidden rounded-lg shadow-soft"
+            aria-label={`Perbesar foto ${i + 1}, ${alt}`}
           >
-            <Image src={src} alt={`${alt} — foto ${i + 1}`} fill sizes="(min-width:768px) 33vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-110" />
+            <Image src={src} alt={alt} fill sizes="(min-width:768px) 384px, 100vw" className="object-contain bg-surface" />
           </motion.button>
         ))}
       </div>
-      {index >= 0 && <PhotoLightbox index={index} close={() => setIndex(-1)} slides={images.map((src) => ({ src }))} />}
+      {index >= 0 && <PhotoLightbox index={index} close={() => setIndex(-1)} slides={images.map(({ src, alt }) => ({ src, alt, title: alt }))} />}
     </>
   );
 }

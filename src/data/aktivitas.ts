@@ -1,4 +1,4 @@
-// DATA DUMMY — foto ilustrasi AI; bukan dokumentasi kegiatan warga asli.
+import { dokumentasi } from "./dokumentasi";
 import type { KategoriId } from "./kategori";
 
 export type Aktivitas = {
@@ -10,10 +10,12 @@ export type Aktivitas = {
   tanggal: string;
   lokasi: string;
   cover: string;
-  galeri: string[];
+  foto: { src: string; width: number; height: number; alt: string }[];
+  contoh?: boolean;
 };
 
-export const aktivitas: Aktivitas[] = [
+// Data contoh lama dengan ilustrasi AI.
+const contoh: (Omit<Aktivitas, "foto"> & { galeri: string[] })[] = [
   {
     slug: "rapat-warga-oktober-2026",
     judul: "Rapat Warga Bulanan Oktober: Bahas Lampu Jalan & Jadwal Ronda",
@@ -125,6 +127,15 @@ export const aktivitas: Aktivitas[] = [
     cover: "/images/akt-penghijauan-taman-rt.jpg",
     galeri: ["/images/akt-penghijauan-taman-rt.jpg", "/images/akt-taman-warga-rt.jpg"],
   },
+];
+
+export const aktivitas: Aktivitas[] = [
+  ...dokumentasi,
+  ...contoh.map(({ galeri, ...item }) => ({
+    ...item,
+    contoh: true,
+    foto: galeri.map((src) => ({ src, width: 4, height: 3, alt: item.judul })),
+  })),
 ];
 
 export const aktivitasSorted = [...aktivitas].sort((a, b) => b.tanggal.localeCompare(a.tanggal));

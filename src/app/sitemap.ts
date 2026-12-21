@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: a.tanggal,
       changeFrequency: "yearly" as const,
       priority: 0.6,
-      images: [...new Set([a.cover, ...a.galeri])].map((src) => absUrl(src)),
+      images: [...new Set([a.cover, ...a.foto.map((f) => f.src)])].map((src) => absUrl(src)),
     })),
     ...panduan.map((p) => ({
       url: absUrl(`/panduan/${p.slug}`),

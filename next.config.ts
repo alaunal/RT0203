@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
     // CSS Tailwind kecil (±14 KB) → disisipkan di <head>, hilangkan request CSS yang memblokir render.
     inlineCss: true,
   },
+  async rewrites() {
+    return [{ source: "/activitas/:path*", destination: "/aktivitas/:path*" }];
+  },
   async headers() {
     return [
       {

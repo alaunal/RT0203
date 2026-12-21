@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { CalendarDays, MapPin } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ActivityCover } from "@/components/sections/ActivityCover";
 import { notFound } from "next/navigation";
 import { ActivityCard } from "@/components/sections/ActivityCard";
 import { Gallery } from "@/components/sections/Gallery";
@@ -48,7 +48,7 @@ export default async function AktivitasDetail({ params }: PageProps<"/aktivitas/
     headline: a.judul,
     description: a.ringkasan,
     articleSection: kategori[a.kategori].label,
-    image: [absUrl(`${path}/opengraph-image`), ...[...new Set([a.cover, ...a.galeri])].map((src) => absUrl(src))],
+    image: [absUrl(`${path}/opengraph-image`), ...[...new Set([a.cover, ...a.foto.map((f) => f.src)])].map((src) => absUrl(src))],
     datePublished: `${a.tanggal}T08:00:00+07:00`,
     dateModified: `${a.tanggal}T08:00:00+07:00`,
     inLanguage: "id-ID",
@@ -65,25 +65,26 @@ export default async function AktivitasDetail({ params }: PageProps<"/aktivitas/
         <article className="mx-auto max-w-3xl">
           {/* Sampul = elemen LCP: animasi CSS + preload, tidak menunggu hidrasi JS. */}
           <div style={{ "--d": "0.15s" } as CSSProperties} className="relative -mt-28 aspect-[16/9] animate-rise overflow-hidden rounded-lg shadow-lift md:-mt-32">
-            <Image src={a.cover} alt={a.judul} fill preload sizes="(min-width:768px) 768px, 100vw" className="object-cover" />
+            <ActivityCover a={a} preload />
           </div>
           <Reveal delay={0.1} className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] text-muted">
             <KategoriBadge id={a.kategori} />
+            {a.contoh && <span>Contoh artikel · Ilustrasi AI</span>}
             <span className="inline-flex items-center gap-1.5"><CalendarDays className="size-4" /> {dateLong(a.tanggal)}</span>
             <span className="inline-flex items-center gap-1.5"><MapPin className="size-4" /> {a.lokasi}</span>
           </Reveal>
           <Stagger className="mt-6 space-y-5 text-lg leading-[30px]" stagger={0.1}>
             {a.isi.map((p) => (
               <StaggerItem as="div" key={p}>
-                <p>{p}</p>
+                {p.startsWith("## ") ? <h2 className="pt-3 text-2xl font-bold">{p.slice(3)}</h2> : <p>{p}</p>}
               </StaggerItem>
             ))}
           </Stagger>
 
-          {a.galeri.length > 0 && (
+          {a.foto.length > 0 && (
             <div className="mt-10">
               <h2 className="mb-4 text-xl font-semibold">Galeri</h2>
-              <Gallery images={a.galeri} alt={a.judul} />
+              <Gallery images={a.foto} />
             </div>
           )}
 
