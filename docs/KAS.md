@@ -1,13 +1,22 @@
 # Impor buku kas RT
 
-Sumber: `../../KAS RT 02 RW 03 JATILUHUR.xlsx`. Empat sheet: 2023–2026, 468 transaksi. Data terakhir 24 Oktober 2026. File Excel asli tidak disalin ke folder publik. Hasil impor publik: `src/data/kas-import.json`; perhitungan bersama beranda dan `/kas`: `src/data/kas.ts`.
+Sumber: `../../KAS RT 02 RW 03 JATILUHUR.xlsx`. Empat sheet: 2023–2026, 490 transaksi. Data terakhir 13 Desember 2026. File Excel asli tidak disalin ke folder publik. Hasil impor publik: `src/data/kas-import.json`; perhitungan bersama beranda dan `/kas`: `src/data/kas.ts`.
 
 | Tahun | Saldo awal | Masuk tahun berjalan | Keluar tahun berjalan | Saldo akhir |
 |---|---:|---:|---:|---:|
 | 2023 | 20.000 | 15.747.000 | 13.378.400 | 2.388.600 |
 | 2024 | 2.388.600 | 15.350.000 | 16.950.860 | 787.740 |
 | 2025 | 787.740 | 33.930.000 | 33.508.991 | 1.208.749 |
-| 2026 s.d. 24 Oktober | 1.208.749 | 21.510.000 | 21.237.500 | 1.481.249 |
+| 2026 s.d. 13 Desember | 1.208.749 | 24.970.000 | 24.190.000 | 1.988.749 |
+
+Pembaruan sheet 2026 menambahkan 22 transaksi (13 transaksi pada November dan 9 pada Desember), menjadi 137 transaksi tahun 2026. Data 2023–2025 tetap sama.
+
+| Bulan 2026 | Pemasukan | Pengeluaran | Saldo akhir |
+|---|---:|---:|---:|
+| November | 2.180.000 | 1.502.500 | 2.158.749 |
+| Desember s.d. tanggal 13 | 1.280.000 | 1.450.000 | 1.988.749 |
+
+Ringkasan beranda memakai bulan pencatatan terakhir, yaitu Desember 2026; iuran yang diterima bulan tersebut Rp1.080.000. Total pada footer Excel bersifat kumulatif: debit Rp90.017.000 dikurangi debit saldo pindahan Rp65.047.000 menghasilkan pemasukan 2026 Rp24.970.000; kredit Rp88.028.251 dikurangi kredit saldo pindahan Rp63.838.251 menghasilkan pengeluaran 2026 Rp24.190.000.
 
 ## Aturan impor
 

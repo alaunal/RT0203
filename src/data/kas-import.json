@@ -1,7 +1,7 @@
 {
   "sumber": "KAS RT 02 RW 03 JATILUHUR.xlsx",
-  "sha256": "8415dcf8bbfdbdece035a4a8720cb0cd82f1fc6f17c860160b3ea49ed39032bf",
-  "sampai": "2026-10-24",
+  "sha256": "c0fb5e7450422b5e1d95905208ecb9b7eeff983a40ffea45aee93af90abe548c",
+  "sampai": "2026-12-13",
   "tahunan": [
     {
       "tahun": "2023",
@@ -33,11 +33,11 @@
     {
       "tahun": "2026",
       "saldoAwal": 1208749,
-      "masuk": 21510000,
-      "keluar": 21237500,
-      "saldoAkhir": 1481249,
-      "jumlahTransaksi": 115,
-      "sampai": "2026-10-24"
+      "masuk": 24970000,
+      "keluar": 24190000,
+      "saldoAkhir": 1988749,
+      "jumlahTransaksi": 137,
+      "sampai": "2026-12-13"
     }
   ],
   "transaksi": [
@@ -4252,6 +4252,204 @@
       "jenis": "masuk",
       "nominal": 420000,
       "sumberBaris": 120
+    },
+    {
+      "id": "trx-2026-122",
+      "tanggal": "2026-11-01",
+      "uraian": "Penerimaan iuran warga",
+      "kategori": "Iuran",
+      "jenis": "masuk",
+      "nominal": 20000,
+      "sumberBaris": 122
+    },
+    {
+      "id": "trx-2026-123",
+      "tanggal": "2026-11-02",
+      "uraian": "Penerimaan iuran warga",
+      "kategori": "Iuran",
+      "jenis": "masuk",
+      "nominal": 240000,
+      "sumberBaris": 123
+    },
+    {
+      "id": "trx-2026-124",
+      "tanggal": "2026-11-03",
+      "uraian": "Penerimaan iuran warga",
+      "kategori": "Iuran",
+      "jenis": "masuk",
+      "nominal": 60000,
+      "sumberBaris": 124
+    },
+    {
+      "id": "trx-2026-125",
+      "tanggal": "2026-11-01",
+      "uraian": "Penerimaan iuran warga",
+      "kategori": "Iuran",
+      "jenis": "masuk",
+      "nominal": 780000,
+      "sumberBaris": 125
+    },
+    {
+      "id": "trx-2026-126",
+      "tanggal": "2026-11-08",
+      "uraian": "Penerimaan iuran warga",
+      "kategori": "Iuran",
+      "jenis": "masuk",
+      "nominal": 200000,
+      "sumberBaris": 126
+    },
+    {
+      "id": "trx-2026-127",
+      "tanggal": "2026-11-08",
+      "uraian": "Kontribusi pengelolaan sampah",
+      "kategori": "Kontribusi sampah",
+      "jenis": "masuk",
+      "nominal": 200000,
+      "sumberBaris": 127
+    },
+    {
+      "id": "trx-2026-128",
+      "tanggal": "2026-11-08",
+      "uraian": "Honor petugas keamanan",
+      "kategori": "Keamanan",
+      "jenis": "keluar",
+      "nominal": 1200000,
+      "sumberBaris": 128
+    },
+    {
+      "id": "trx-2026-129",
+      "tanggal": "2026-11-08",
+      "uraian": "Posyandu",
+      "kategori": "Kesehatan",
+      "jenis": "keluar",
+      "nominal": 100000,
+      "sumberBaris": 129
+    },
+    {
+      "id": "trx-2026-130",
+      "tanggal": "2026-11-08",
+      "uraian": "Service Baktor",
+      "kategori": "Fasilitas & operasional",
+      "jenis": "keluar",
+      "nominal": 50000,
+      "sumberBaris": 130
+    },
+    {
+      "id": "trx-2026-131",
+      "tanggal": "2026-11-06",
+      "uraian": "Penerimaan iuran warga",
+      "kategori": "Iuran",
+      "jenis": "masuk",
+      "nominal": 200000,
+      "sumberBaris": 131
+    },
+    {
+      "id": "trx-2026-132",
+      "tanggal": "2026-11-08",
+      "uraian": "Penerimaan iuran warga",
+      "kategori": "Iuran",
+      "jenis": "masuk",
+      "nominal": 60000,
+      "sumberBaris": 132
+    },
+    {
+      "id": "trx-2026-133",
+      "tanggal": "2026-11-23",
+      "uraian": "Pemasangan dan pemeliharaan CCTV",
+      "kategori": "Keamanan",
+      "jenis": "keluar",
+      "nominal": 152500,
+      "sumberBaris": 133
+    },
+    {
+      "id": "trx-2026-134",
+      "tanggal": "2026-11-28",
+      "uraian": "Penerimaan iuran warga",
+      "kategori": "Iuran",
+      "jenis": "masuk",
+      "nominal": 420000,
+      "sumberBaris": 134
+    },
+    {
+      "id": "trx-2026-135",
+      "tanggal": "2026-12-01",
+      "uraian": "Penerimaan iuran warga",
+      "kategori": "Iuran",
+      "jenis": "masuk",
+      "nominal": 60000,
+      "sumberBaris": 135
+    },
+    {
+      "id": "trx-2026-136",
+      "tanggal": "2026-12-01",
+      "uraian": "Penerimaan iuran warga",
+      "kategori": "Iuran",
+      "jenis": "masuk",
+      "nominal": 20000,
+      "sumberBaris": 136
+    },
+    {
+      "id": "trx-2026-137",
+      "tanggal": "2026-12-08",
+      "uraian": "Penerimaan iuran warga",
+      "kategori": "Iuran",
+      "jenis": "masuk",
+      "nominal": 480000,
+      "sumberBaris": 137
+    },
+    {
+      "id": "trx-2026-138",
+      "tanggal": "2026-12-06",
+      "uraian": "Penerimaan iuran warga",
+      "kategori": "Iuran",
+      "jenis": "masuk",
+      "nominal": 340000,
+      "sumberBaris": 138
+    },
+    {
+      "id": "trx-2026-139",
+      "tanggal": "2026-12-13",
+      "uraian": "Penerimaan iuran warga",
+      "kategori": "Iuran",
+      "jenis": "masuk",
+      "nominal": 180000,
+      "sumberBaris": 139
+    },
+    {
+      "id": "trx-2026-140",
+      "tanggal": "2026-12-13",
+      "uraian": "Kontribusi pengelolaan sampah",
+      "kategori": "Kontribusi sampah",
+      "jenis": "masuk",
+      "nominal": 200000,
+      "sumberBaris": 140
+    },
+    {
+      "id": "trx-2026-141",
+      "tanggal": "2026-12-13",
+      "uraian": "Honor petugas keamanan",
+      "kategori": "Keamanan",
+      "jenis": "keluar",
+      "nominal": 1200000,
+      "sumberBaris": 141
+    },
+    {
+      "id": "trx-2026-142",
+      "tanggal": "2026-12-13",
+      "uraian": "Posyandu",
+      "kategori": "Kesehatan",
+      "jenis": "keluar",
+      "nominal": 100000,
+      "sumberBaris": 142
+    },
+    {
+      "id": "trx-2026-143",
+      "tanggal": "2026-12-13",
+      "uraian": "Angkut Puing",
+      "kategori": "Fasilitas & operasional",
+      "jenis": "keluar",
+      "nominal": 150000,
+      "sumberBaris": 143
     }
   ]
 }
