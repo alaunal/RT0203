@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 2678400,
   },
   experimental: {
+    agentUpgrade: "security",
     // CSS Tailwind kecil (±14 KB) → disisipkan di <head>, hilangkan request CSS yang memblokir render.
     inlineCss: true,
   },
