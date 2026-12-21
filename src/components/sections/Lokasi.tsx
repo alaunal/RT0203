@@ -24,7 +24,7 @@ export function Lokasi() {
 
   return (
     <Section id="lokasi">
-      <SectionHeader eyebrow="Lokasi Kita" title="Di sinilah kita tinggal" intro={`${site.kelurahan}, ${site.kecamatan}, ${site.kota} — lingkungan hijau yang guyub dan mudah dijangkau.`} />
+      <SectionHeader eyebrow="Lokasi Kita" title="Di mana lokasi RT 02 RW 03 Jatiluhur?" intro={`RT 02 RW 03 berada di ${site.kelurahan}, ${site.kecamatan}, ${site.kota}, Jawa Barat. Gunakan ${site.lokasiPatokan} sebagai patokan menuju lingkungan RT.`} />
 
       <div className="grid gap-6 lg:grid-cols-12">
         <Reveal direction="right" className="lg:col-span-7">

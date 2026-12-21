@@ -9,18 +9,29 @@ import { Lokasi } from "@/components/sections/Lokasi";
 import { PanduanSection } from "@/components/sections/PanduanSection";
 import { Pengurus } from "@/components/sections/Pengurus";
 import { VisiMisi } from "@/components/sections/VisiMisi";
-import { jadwal } from "@/data/jadwal";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { aktivitasSorted } from "@/data/aktivitas";
+import { absUrl, areaId, siteDescription, webPageLd } from "@/lib/seo";
 import { ringkasanKas } from "@/data/kas";
 import { site } from "@/data/site";
 
 export default function Home() {
   const { now } = ringkasanKas();
-  const bulanAcuan = site.referenceDate.slice(0, 7);
-  const kegiatanBulanIni = jadwal.filter((j) => j.mulai.startsWith(bulanAcuan)).length;
-
+  const dokumentasi = aktivitasSorted.filter((a) => !a.contoh);
   return (
     <>
-      <Hero saldo={now.saldo} kegiatanBulanIni={kegiatanBulanIni} />
+      <JsonLd data={{
+        ...webPageLd({ path: "/", title: site.namaRt, description: siteDescription }),
+        mentions: {
+          "@type": "Place",
+          "@id": absUrl("/#lokasi"),
+          name: site.lokasiPatokan,
+          containedInPlace: { "@id": areaId },
+          hasMap: site.googleMapsUrl,
+          geo: { "@type": "GeoCoordinates", latitude: site.lat, longitude: site.lng },
+        },
+      }} />
+      <Hero saldo={now.saldo} jumlahKegiatan={dokumentasi.length} />
       <Lokasi />
       <AktivitasTerbaru />
       <JadwalKegiatan />

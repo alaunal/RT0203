@@ -3,21 +3,26 @@ import type { Metadata } from "next";
 import { KasLaporan } from "@/components/sections/KasLaporan";
 import { Reveal } from "@/components/ui/motion";
 import { PageHeader, Section } from "@/components/ui/primitives";
-import { laporanInfo, tahunKas } from "@/data/kas";
-import { dateShort } from "@/lib/format";
-import { pageMeta } from "@/lib/seo";
+import { laporanInfo, ringkasanKas, tahunKas } from "@/data/kas";
+import { dateShort, rupiah } from "@/lib/format";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { pageMeta, webPageLd } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta({
+const { now } = ringkasanKas();
+
+const pageInfo = {
   title: "Laporan Kas RT",
-  description:
-    "Laporan kas RT 02 / RW 03 Jatiluhur yang terbuka untuk seluruh warga: pemasukan, pengeluaran, dan saldo per bulan, lengkap dengan grafik dan daftar transaksi.",
+  description: `Saldo kas RT 02 RW 03 Jatiluhur per ${dateShort(laporanInfo.diperbarui)} sebesar ${rupiah(now.saldo)}. Telusuri pemasukan dan pengeluaran dalam buku kas ${tahunKas.at(-1)}–${tahunKas[0]}.`,
   path: "/kas",
-});
+};
+
+export const metadata: Metadata = pageMeta(pageInfo);
 
 export default function KasPage() {
   return (
     <>
-      <PageHeader title="Laporan Kas RT" intro={`Arsip buku kas ${[...tahunKas].reverse().join(", ")}. Data tercatat sampai ${dateShort(laporanInfo.diperbarui)}.`} crumbs={[{ label: "Beranda", href: "/" }, { label: "Kas RT" }]} />
+      <JsonLd data={webPageLd(pageInfo)} />
+      <PageHeader title="Laporan Kas RT" intro={pageInfo.description} crumbs={[{ label: "Beranda", href: "/" }, { label: "Kas RT" }]} />
       <Section>
         <KasLaporan />
         <Reveal className="mt-8 flex gap-3 rounded-lg bg-primary-50 p-4 text-[14px] text-primary-900">

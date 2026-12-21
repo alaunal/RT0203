@@ -15,7 +15,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const p = panduan.find((x) => x.slug === slug);
   if (!p) notFound();
   return ogImage({
-    eyebrow: `Panduan Warga · ${p.kategori}`,
+    eyebrow: `Contoh Panduan · ${p.kategori}`,
     title: p.judul,
     photo: p.cover,
     subtitle: `${p.menit} menit baca`,

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Panduan } from "@/data/panduan";
 
-export function PanduanCard({ p }: { p: Panduan }) {
+export function PanduanCard({ p, heading: Heading = "h3" }: { p: Panduan; heading?: "h2" | "h3" }) {
   return (
     <Link
       href={`/panduan/${p.slug}`}
@@ -14,7 +14,7 @@ export function PanduanCard({ p }: { p: Panduan }) {
         <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[12px] font-semibold text-primary-700 backdrop-blur">{p.kategori}</span>
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-[20px] font-semibold leading-7 transition-colors group-hover:text-primary-700">{p.judul}</h3>
+        <Heading className="text-[20px] font-semibold leading-7 transition-colors group-hover:text-primary-700">{p.judul}</Heading>
         <p className="mt-2 line-clamp-2 text-muted">{p.ringkasan}</p>
         <div className="mt-auto flex items-center justify-between pt-4 text-sm font-medium">
           <span className="inline-flex items-center gap-1.5 text-muted">

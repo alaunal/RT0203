@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/ui/motion";
 import { btn, Section, SectionHeader } from "@/components/ui/primitives";
 import { laporanInfo, ringkasanKas, transaksiTerbaru } from "@/data/kas";
-import { dateShort, monthYear } from "@/lib/format";
+import { dateShort, monthYear, rupiah } from "@/lib/format";
 import { KasChart } from "./KasChart";
 import { KasTable, StatTiles } from "./KasParts";
 
@@ -25,7 +25,7 @@ export function KasRingkasan() {
       <SectionHeader
         eyebrow={`Kas RT · ${monthYear(`${now.bulan}-01`)}`}
         title="Ringkasan kas, terbuka untuk semua warga"
-        intro="Bersumber dari buku kas RT. Saldo dihitung dari saldo awal dan transaksi yang tercatat; arsip tiap tahun tersedia di laporan lengkap."
+        intro={`Buku kas RT mencatat saldo ${rupiah(now.saldo)} per ${dateShort(laporanInfo.diperbarui)}. Pada ${monthYear(now.bulan + "-01")} hingga tanggal tersebut, pemasukan tercatat ${rupiah(now.masuk)} dan pengeluaran ${rupiah(now.keluar)}.`}
         link={{ href: "/kas", label: "Laporan kas lengkap" }}
       />
       <StatTiles tiles={kasTiles()} />

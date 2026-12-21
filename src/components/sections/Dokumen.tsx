@@ -8,7 +8,7 @@ export function Dokumen() {
       <SectionHeader
         eyebrow="Dokumen & Arsip"
         title="Formulir, notulen, dan laporan"
-        intro="Unduh formulir yang dibutuhkan tanpa harus datang ke sekretariat."
+        intro="Lihat contoh dokumen RT. Untuk angka kas yang tercatat, buka laporan kas lengkap."
         link={{ href: "/dokumen", label: "Lihat semua dokumen" }}
       />
       <Reveal>

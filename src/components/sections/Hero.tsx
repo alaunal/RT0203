@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, type CSSProperties } from "react";
+import { PageTitle } from "@/components/ui/PageTitle";
 import clsx from "clsx";
 import { btn } from "@/components/ui/primitives";
 import { CountUp } from "@/components/ui/motion";
@@ -14,7 +15,7 @@ import { rupiahShort, waChatUrl } from "@/lib/format";
 
 const rise = (delay: number) => ({ "--d": `${delay}s` }) as CSSProperties;
 
-export function Hero({ saldo, kegiatanBulanIni }: { saldo: number; kegiatanBulanIni: number }) {
+export function Hero({ saldo, jumlahKegiatan }: { saldo: number; jumlahKegiatan: number }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
@@ -25,7 +26,7 @@ export function Hero({ saldo, kegiatanBulanIni }: { saldo: number; kegiatanBulan
     { label: "Kepala Keluarga", value: site.jumlahKK, fmt: (n: number) => `± ${Math.round(n)}` },
     { label: "Warga", value: site.jumlahWarga, fmt: (n: number) => Math.round(n).toLocaleString("id-ID") },
     { label: "Saldo Kas", value: saldo, fmt: (n: number) => `Rp ${rupiahShort(n)}` },
-    { label: "Kegiatan bulan ini", value: kegiatanBulanIni, fmt: (n: number) => String(Math.round(n)) },
+    { label: "Kegiatan terdokumentasi", value: jumlahKegiatan, fmt: (n: number) => String(Math.round(n)) },
   ];
 
   return (
@@ -48,10 +49,10 @@ export function Hero({ saldo, kegiatanBulanIni }: { saldo: number; kegiatanBulan
           <p style={rise(0.25)} className="animate-rise mb-4 text-[13px] font-bold uppercase tracking-[.1em] text-accent-400">
             {site.kelurahan} · {site.kecamatan} · {site.kota}
           </p>
-          <h1 className="text-[36px] font-extrabold leading-[42px] text-white md:text-[56px] md:leading-[64px]">
+          <PageTitle className="text-[36px] font-extrabold leading-[42px] text-white md:text-[56px] md:leading-[64px]">
             <span style={rise(0.37)} className="animate-rise inline-block">RT 02 / RW 03</span>{" "}
             <span style={rise(0.49)} className="animate-rise inline-block text-accent-400">Jatiluhur</span>
-          </h1>
+          </PageTitle>
           <p style={rise(0.61)} className="animate-rise mx-auto mt-4 max-w-xl text-lg leading-7 text-white/85 md:mx-0 md:text-xl">
             {site.tagline}
           </p>

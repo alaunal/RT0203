@@ -145,12 +145,17 @@ export function CountUp({
     return () => controls.stop();
   }, [inView, value, duration, reduce]);
 
-  const shown = reduce ? (inView ? value : 0) : current;
+  // HTML awal dan mode tanpa animasi menampilkan angka yang tercatat.
+  const shown = !inView || reduce ? value : current;
 
   return (
     <span ref={ref} className={className}>
-      <span className="sr-only">{format(value)}</span>
-      <span aria-hidden>{format(shown)}</span>
+      {shown === value ? format(value) : (
+        <>
+          <span className="sr-only">{format(value)}</span>
+          <span aria-hidden>{format(shown)}</span>
+        </>
+      )}
     </span>
   );
 }

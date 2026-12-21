@@ -7,8 +7,8 @@ export function JadwalKegiatan() {
     <Section id="jadwal">
       <SectionHeader
         eyebrow="Jadwal Kegiatan"
-        title="Catat tanggalnya, yuk ikut!"
-        intro="Klik kegiatan untuk melihat detail, menambahkannya ke Google Calendar, atau membagikannya ke grup WhatsApp."
+        title="Contoh kalender kegiatan warga"
+        intro="Pilih kegiatan untuk melihat waktu dan tempat. Konfirmasikan jadwal aktual kepada pengurus RT."
         link={{ href: "/jadwal", label: "Buka kalender penuh" }}
       />
       <Reveal>

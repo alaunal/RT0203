@@ -1,63 +1,49 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { CalendarLoader } from "@/components/sections/CalendarLoader";
 import { Reveal } from "@/components/ui/motion";
 import { PageHeader, Section } from "@/components/ui/primitives";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { jadwal } from "@/data/jadwal";
-import { site } from "@/data/site";
-import { absUrl, orgId, pageMeta } from "@/lib/seo";
+import { dateShort } from "@/lib/format";
+import { pageMeta, webPageLd } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta({
+const pageInfo = {
   title: "Jadwal Kegiatan",
-  description:
-    "Kalender kegiatan warga RT 02 / RW 03 Jatiluhur: posyandu, kerja bakti, rapat warga bulanan, futsal Karang Taruna, pengajian, dan ronda. Semua waktu WIB.",
+  description: "Lihat contoh jadwal kegiatan RT 02 RW 03 Jatiluhur, Kota Bekasi, lengkap dengan waktu WIB dan lokasi posyandu, kerja bakti, serta rapat warga.",
   path: "/jadwal",
-});
-
-/** Event mendatang sebagai structured data (Google Events). */
-const eventsLd = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: `Jadwal kegiatan ${site.namaRt}`,
-  itemListElement: jadwal
-    .filter((j) => j.selesai.slice(0, 10) >= site.referenceDate)
-    .map((j, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      item: {
-        "@type": "Event",
-        name: j.judul,
-        description: j.deskripsi,
-        startDate: j.mulai,
-        endDate: j.selesai,
-        eventStatus: "https://schema.org/EventScheduled",
-        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-        isAccessibleForFree: true,
-        image: absUrl("/jadwal/opengraph-image"),
-        url: absUrl("/jadwal"),
-        location: {
-          "@type": "Place",
-          name: `${j.lokasi}, ${site.namaRt}`,
-          address: { "@type": "PostalAddress", addressLocality: "Jatiluhur, Jatiasih", addressRegion: "Jawa Barat", postalCode: "17425", addressCountry: "ID" },
-        },
-        organizer: { "@type": "Organization", "@id": orgId, name: site.namaRt, url: absUrl("/") },
-      },
-    })),
 };
+
+export const metadata: Metadata = pageMeta(pageInfo);
 
 export default function JadwalPage() {
   return (
     <>
-      <JsonLd data={eventsLd} />
+      <JsonLd data={webPageLd(pageInfo)} />
       <PageHeader
         title="Jadwal Kegiatan"
-        intro="Semua waktu dalam WIB. Ronda malam berlangsung setiap hari pukul 22.00–04.00 sesuai giliran regu."
+        intro="Kalender ini berisi contoh kegiatan dalam WIB. Konfirmasikan jadwal terbaru kepada pengurus RT."
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Jadwal Kegiatan" }]}
       />
       <Section>
+        <p className="mb-6">Cari kegiatan yang sudah berlangsung? Lihat <Link href="/aktivitas" className="font-semibold text-primary-700 underline">dokumentasi kegiatan warga</Link>.</p>
         <Reveal>
           <CalendarLoader height={760} />
         </Reveal>
+        <details className="mt-6 rounded-lg border border-line p-5">
+          <summary className="cursor-pointer font-semibold">Daftar contoh kegiatan dan lokasi</summary>
+          <ul className="mt-4 divide-y divide-line">
+            {jadwal.map((j) => (
+              <li key={j.id} className="py-3">
+                <strong>{j.judul}</strong> · {j.lokasi}
+                <p className="text-sm text-muted">
+                  <time dateTime={j.mulai}>{dateShort(j.mulai.slice(0, 10))}, {j.mulai.slice(11, 16)}</time>
+                  {" – "}<time dateTime={j.selesai}>{j.selesai.slice(11, 16)}</time> WIB
+                </p>
+              </li>
+            ))}
+          </ul>
+        </details>
       </Section>
     </>
   );

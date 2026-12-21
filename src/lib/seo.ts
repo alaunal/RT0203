@@ -6,7 +6,7 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? `https://${site.doma
 
 export const absUrl = (path = "/") => `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
 
-export const siteDescription = `Website resmi ${site.namaRt}, ${site.kelurahan}, ${site.kecamatan}, ${site.kota}. Info kegiatan warga, jadwal, laporan kas RT yang transparan, bank sampah, Karang Taruna, dokumen, dan panduan warga.`;
+export const siteDescription = `Kabar warga ${site.namaRt}, Jatiasih, Kota Bekasi. Lihat dokumentasi kegiatan, laporan kas, panduan warga, dan contoh dokumen RT.`;
 
 export const keywords = [
   "RT 02 RW 03",
@@ -27,20 +27,23 @@ type PageMetaInput = {
   description: string;
   path: string;
   type?: "website" | "article";
+  example?: boolean;
   publishedTime?: string;
   modifiedTime?: string;
   section?: string;
+  image?: { url: string; alt: string; width?: number; height?: number; type?: string };
 };
 
 /**
  * Metadata lengkap per halaman. Next.js menimpa objek `openGraph`/`twitter`
  * induk secara utuh (bukan deep merge), jadi semua field diisi ulang di sini.
- * Gambar OG berasal dari file `opengraph-image.tsx` di segmen rute.
+ * Jika image kosong, Next.js memakai gambar dari segmen rute.
  */
-export function pageMeta({ title, description, path, type = "website", publishedTime, modifiedTime, section }: PageMetaInput): Metadata {
+export function pageMeta({ title, description, path, type = "website", publishedTime, modifiedTime, section, image, example }: PageMetaInput): Metadata {
   return {
     title,
     description,
+    ...(example && { robots: { index: false, follow: true } }),
     alternates: { canonical: path },
     openGraph: {
       type,
@@ -49,9 +52,10 @@ export function pageMeta({ title, description, path, type = "website", published
       url: path,
       title,
       description,
+      ...(image && { images: [image] }),
       ...(type === "article" && { publishedTime, modifiedTime, section, authors: [site.namaRt] }),
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, ...(image && { images: [image] }) },
   };
 }
 
@@ -70,5 +74,38 @@ export function breadcrumbLd(items: { name: string; path?: string }[]) {
       name: it.name,
       ...(it.path && { item: absUrl(it.path) }),
     })),
+  };
+}
+
+export const websiteId = absUrl("/#website");
+export const areaId = absUrl("/#wilayah");
+
+type PageInfo = Pick<PageMetaInput, "title" | "description" | "path">;
+
+export function webPageLd({ title, description, path }: PageInfo, items?: { name: string; path: string }[]) {
+  const url = absUrl(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": items ? "CollectionPage" : "WebPage",
+    "@id": url,
+    url,
+    name: title,
+    description,
+    inLanguage: "id-ID",
+    isPartOf: { "@id": websiteId },
+    publisher: { "@id": orgId },
+    about: { "@id": areaId },
+    ...(items && {
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: items.length,
+        itemListElement: items.map((item, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: item.name,
+          url: absUrl(item.path),
+        })),
+      },
+    }),
   };
 }

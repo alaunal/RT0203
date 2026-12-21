@@ -1,12 +1,8 @@
 import Image from "next/image";
-import type { Aktivitas } from "@/data/aktivitas";
+import { activityCoverPhotos, type Aktivitas } from "@/data/aktivitas";
 
 export function ActivityCover({ a, preload, featured }: { a: Aktivitas; preload?: boolean; featured?: boolean }) {
-  const cover = a.foto.find((photo) => photo.src === a.cover);
-  // Tiga foto tegak mengisi sampul lebar tanpa memotong bagian atas dan bawah foto utama.
-  const photos = cover && cover.height > cover.width && a.foto.length >= 3
-    ? [a.foto[1], cover, a.foto.at(-1)!]
-    : [cover ?? { src: a.cover, alt: a.judul }];
+  const photos = activityCoverPhotos(a);
 
   return (
     <div className="absolute inset-0 flex gap-1 overflow-hidden">

@@ -9,7 +9,7 @@ export function PanduanSection() {
       <SectionHeader
         eyebrow="Panduan Warga"
         title="Panduan kegiatan kemasyarakatan"
-        intro="Langkah praktis urusan sehari-hari sebagai warga RT 02."
+        intro="Contoh langkah administrasi, keamanan, dan pengelolaan sampah untuk warga RT 02."
         link={{ href: "/panduan", label: "Semua panduan" }}
       />
       <Stagger className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" stagger={0.1}>

@@ -1,22 +1,28 @@
 import { TriangleAlert } from "lucide-react";
+import Link from "next/link";
 import type { Metadata } from "next";
+import { dokumen } from "@/data/dokumen";
 import { DokumenList } from "@/components/sections/DokumenList";
 import { Reveal } from "@/components/ui/motion";
 import { PageHeader, Section } from "@/components/ui/primitives";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { pageMeta, webPageLd } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta({
+const pageInfo = {
   title: "Dokumen & Arsip",
-  description:
-    "Unduh formulir surat pengantar, formulir lapor tamu, notulen rapat, laporan kas bulanan, dan peraturan lingkungan RT 02 / RW 03 Jatiluhur.",
+  description: "Unduh contoh formulir surat pengantar, laporan kas, notulen rapat, dan peraturan lingkungan RT 02 RW 03 Jatiluhur, Jatiasih, Kota Bekasi.",
   path: "/dokumen",
-});
+};
+
+export const metadata: Metadata = pageMeta(pageInfo);
 
 export default function DokumenPage() {
   return (
     <>
-      <PageHeader title="Dokumen & Arsip" intro="Formulir, notulen rapat, laporan kas, dan peraturan lingkungan." crumbs={[{ label: "Beranda", href: "/" }, { label: "Dokumen" }]} />
+      <JsonLd data={webPageLd(pageInfo, [...dokumen].sort((a, b) => b.tanggal.localeCompare(a.tanggal)).map((d) => ({ name: d.judul, path: d.file })))} />
+      <PageHeader title="Dokumen & Arsip" intro="Semua berkas di halaman ini merupakan contoh. Untuk dokumen yang berlaku, hubungi pengurus RT." crumbs={[{ label: "Beranda", href: "/" }, { label: "Dokumen" }]} />
       <Section>
+        <p className="mb-6">Untuk melihat transaksi yang tercatat, buka <Link href="/kas" className="font-semibold text-primary-700 underline">laporan kas RT</Link>.</p>
         <Reveal>
           <DokumenList />
         </Reveal>

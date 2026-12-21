@@ -1,3 +1,4 @@
+import { PageTitle } from "@/components/ui/PageTitle";
 import clsx from "clsx";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
@@ -97,7 +98,7 @@ export function PageHeader({ title, intro, crumbs }: { title: string; intro?: st
               ))}
             </ol>
           </nav>
-          <h1 className="max-w-3xl text-[30px] leading-[38px] md:text-[40px] md:leading-[48px] font-bold text-balance">{title}</h1>
+          <PageTitle className="max-w-3xl text-[30px] leading-[38px] md:text-[40px] md:leading-[48px] font-bold text-balance">{title}</PageTitle>
           {intro && <p className="mt-3 max-w-2xl text-lg text-white/80">{intro}</p>}
         </div>
       </div>

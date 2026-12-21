@@ -9,6 +9,6 @@ export default function Image() {
     eyebrow: "Dokumen & Arsip",
     title: "Formulir, notulen rapat, dan peraturan RT",
     photo: "/images/pd-surat-rt.jpg",
-    subtitle: "Unduh dokumen resmi RT kapan saja.",
+    subtitle: "Contoh dokumen untuk warga Jatiluhur.",
   });
 }

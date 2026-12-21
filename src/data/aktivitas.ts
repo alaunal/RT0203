@@ -139,3 +139,14 @@ export const aktivitas: Aktivitas[] = [
 ];
 
 export const aktivitasSorted = [...aktivitas].sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+
+/** Susunan yang sama untuk thumbnail, sampul artikel, dan pratinjau tautan. */
+export function activityCoverPhotos(a: Aktivitas) {
+  const cover = a.foto.find((photo) => photo.src === a.cover);
+  if (!cover) return [{ src: a.cover, alt: a.judul }];
+  if (cover.height <= cover.width || a.foto.length < 3) return [cover];
+
+  const others = a.foto.filter((photo) => photo.src !== cover.src);
+  const left = others.length > 2 ? others[1] : others[0];
+  return [left, cover, others[others.length - 1]];
+}

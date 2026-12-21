@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
+import { aktivitasSorted } from "@/data/aktivitas";
 import { AktivitasGrid } from "@/components/sections/AktivitasGrid";
 import { PageHeader, Section } from "@/components/ui/primitives";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { pageMeta, webPageLd } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta({
+const pageInfo = {
   title: "Aktivitas Warga",
-  description:
-    "Dokumentasi dan kabar kegiatan warga RT 02 / RW 03 Jatiluhur, Jatiasih, Bekasi: rapat warga, kerja bakti, posyandu, bank sampah, Karang Taruna, dan pengajian.",
+  description: "Foto dan cerita warga RT 02 RW 03 Jatiluhur, Kota Bekasi, tentang pengolahan sampah dapur, pengecoran Jalan H. Awi, dan perbaikan saluran Jalan Ondoy.",
   path: "/aktivitas",
-});
+};
+
+export const metadata: Metadata = pageMeta(pageInfo);
 
 export default function AktivitasPage() {
   return (
     <>
-      <PageHeader title="Aktivitas Warga" intro="Dokumentasi kegiatan di lingkungan RT 02 / RW 03." crumbs={[{ label: "Beranda", href: "/" }, { label: "Aktivitas" }]} />
+      <JsonLd data={webPageLd(pageInfo, aktivitasSorted.filter((a) => !a.contoh).map((a) => ({ name: a.judul, path: `/aktivitas/${a.slug}` })))} />
+      <PageHeader title="Aktivitas Warga" intro="Dokumentasi kegiatan warga Jatiluhur. Artikel berlabel contoh menggunakan ilustrasi AI." crumbs={[{ label: "Beranda", href: "/" }, { label: "Aktivitas" }]} />
       <Section>
         <AktivitasGrid />
       </Section>

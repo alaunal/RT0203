@@ -1,3 +1,4 @@
+import { aktivitasSorted } from "@/data/aktivitas";
 import { ogImage } from "@/lib/og";
 
 export const alt = "Aktivitas warga RT 02 / RW 03 Jatiluhur";
@@ -8,7 +9,7 @@ export default function Image() {
   return ogImage({
     eyebrow: "Aktivitas Warga",
     title: "Kabar & dokumentasi kegiatan warga",
-    photo: "/images/akt-kerja-bakti-jalan-rt.jpg",
-    subtitle: "Kerja bakti, posyandu, rapat warga, Karang Taruna, dan lainnya.",
+    photo: aktivitasSorted.find((a) => !a.contoh)?.cover ?? "/images/hero-drone-sunset-rt.jpg",
+    subtitle: "Kompos rumahan, perbaikan jalan, dan kerja bakti di Jatiluhur.",
   });
 }

@@ -57,7 +57,7 @@ export function AktivitasGrid() {
               exit={{ opacity: 0, scale: 0.94 }}
               transition={{ duration: 0.35, delay: Math.min(i, 6) * 0.05 }}
             >
-              <ActivityCard a={a} />
+              <ActivityCard heading="h2" a={a} />
             </motion.div>
           ))}
         </AnimatePresence>

@@ -7,7 +7,7 @@ export const contentType = "image/jpeg";
 export default function Image() {
   return ogImage({
     eyebrow: "Panduan Warga",
-    title: "Panduan kegiatan kemasyarakatan",
+    title: "Contoh panduan warga Jatiluhur",
     photo: "/images/pd-rumah-baru-rt.jpg",
     subtitle: "Surat pengantar, lapor tamu, ronda, bank sampah, dan warga baru.",
   });

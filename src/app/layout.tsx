@@ -5,7 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { MotionProvider } from "@/components/ui/motion";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { site } from "@/data/site";
-import { absUrl, keywords, orgId, siteDescription, siteUrl } from "@/lib/seo";
+import { absUrl, areaId, websiteId, keywords, orgId, siteDescription, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -42,8 +42,8 @@ export const metadata: Metadata = {
     title: `${site.namaRt} — ${site.kecamatan}, ${site.kota}`,
     description: siteDescription,
   },
-  twitter: { card: "summary_large_image" },
-  other: { "geo.region": "ID-JB", "geo.placename": `${site.kelurahan}, ${site.kota}`, "geo.position": `${site.lat};${site.lng}`, ICBM: `${site.lat}, ${site.lng}` },
+  twitter: { card: "summary_large_image", title: `${site.namaRt} — ${site.kecamatan}, ${site.kota}`, description: siteDescription },
+  other: { "geo.region": "ID-JB", "geo.placename": "Jatiluhur, Jatiasih, Kota Bekasi" },
 };
 
 export const viewport: Viewport = {
@@ -55,6 +55,12 @@ const websiteLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Place",
+      "@id": areaId,
+      name: `${site.kelurahan}, ${site.kecamatan}, ${site.kota}`,
+      address: { "@type": "PostalAddress", addressLocality: site.kota, addressRegion: "Jawa Barat", addressCountry: "ID" },
+    },
+    {
       "@type": "Organization",
       "@id": orgId,
       name: site.namaRt,
@@ -63,22 +69,14 @@ const websiteLd = {
       logo: absUrl("/pwa-icon/512"),
       image: absUrl("/opengraph-image"),
       description: siteDescription,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Jatiluhur, Jatiasih",
-        addressRegion: "Jawa Barat",
-        postalCode: "17425",
-        addressCountry: "ID",
-      },
-      geo: { "@type": "GeoCoordinates", latitude: site.lat, longitude: site.lng },
-      areaServed: { "@type": "Place", name: `${site.namaRt}, ${site.kelurahan}, ${site.kecamatan}, ${site.kota}` },
-      sameAs: [`https://instagram.com/${site.instagram}`],
+      areaServed: { "@id": areaId },
     },
     {
       "@type": "WebSite",
-      "@id": `${siteUrl}/#website`,
+      "@id": websiteId,
       url: siteUrl,
       name: site.namaRt,
+      description: siteDescription,
       inLanguage: "id-ID",
       publisher: { "@id": orgId },
     },
