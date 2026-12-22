@@ -8,6 +8,7 @@ import { KasRingkasan } from "@/components/sections/KasRingkasan";
 import { Lokasi } from "@/components/sections/Lokasi";
 import { PanduanSection } from "@/components/sections/PanduanSection";
 import { Pengurus } from "@/components/sections/Pengurus";
+import { VideoKompos } from "@/components/sections/VideoKompos";
 import { VisiMisi } from "@/components/sections/VisiMisi";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { aktivitasSorted } from "@/data/aktivitas";
@@ -34,6 +35,7 @@ export default function Home() {
       <Hero saldo={now.saldo} jumlahKegiatan={dokumentasi.length} />
       <Lokasi />
       <AktivitasTerbaru />
+      <VideoKompos />
       <JadwalKegiatan />
       <VisiMisi />
       <Pengurus />
